@@ -15,6 +15,7 @@ import { PRIORITY_CONFIG, DEADLINE_CONFIG } from '@shared/utils/colors';
 import { Button } from '@shared/components/ui/Button';
 import { Input } from '@shared/components/ui/Input';
 import { Badge } from '@shared/components/ui/Badge';
+import { RestCycleIndicator } from '@shared/components/ui/RestCycleIndicator';
 import { RichContent } from '@shared/components/ui/RichContent';
 import { EmptyState } from '@shared/components/ui/EmptyState';
 import { TaskNotFound } from '@shared/components/illustrations';
@@ -193,6 +194,9 @@ export function PersonalTaskDetail() {
                 totalTime={task.totalTime}
                 isReducedMotion={isReducedMotion}
               />
+
+              {/* 45-min focus → 5-min rest cadence (sound only, timer keeps running) */}
+              <RestCycleIndicator taskId={task.id} active={isRunning || isPaused} />
 
               {/*<div className="mt-4">
                 <PomodoroPresets

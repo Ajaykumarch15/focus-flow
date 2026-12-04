@@ -16,6 +16,7 @@ import { PRIORITY_CONFIG, DEADLINE_CONFIG } from '@shared/utils/colors';
 import { Button } from '@shared/components/ui/Button';
 import { Input } from '@shared/components/ui/Input';
 import { Textarea } from '@shared/components/ui/Textarea';
+import { RestCycleIndicator } from '@shared/components/ui/RestCycleIndicator';
 
 import { Badge } from '@shared/components/ui/Badge';
 import { EmptyState } from '@shared/components/ui/EmptyState';
@@ -198,6 +199,9 @@ export function TaskDetail() {
                 onResume={resumeParallelTimer}
                 onStop={stopParallelTimer}
               />
+
+              {/* 45-min focus → 5-min rest cadence (sound only, timer keeps running) */}
+              <RestCycleIndicator taskId={task.id} active={isRunning || isPaused} />
             </div>
 
             {/* Right: Task Header */}
